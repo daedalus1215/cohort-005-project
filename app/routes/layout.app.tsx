@@ -1,4 +1,4 @@
-import { Outlet, useSearchParams } from "react-router";
+import { Outlet } from "react-router";
 import type { Route } from "./+types/layout.app";
 import { Sidebar } from "~/components/sidebar";
 import { DevUI } from "~/components/dev-ui";
@@ -18,22 +18,6 @@ import {
   TeamMemberRole,
   LessonProgressStatus,
 } from "~/db/schema";
-// PROTOTYPE (notification feed, issue #7)
-import {
-  buildPrototypeFeed,
-  readPrototypeVariant,
-} from "~/lib/notification-feed.prototype.server";
-import {
-  NotificationFeedProvider,
-  VariantABell,
-  VariantBNav,
-  VariantCNav,
-  VariantDBell,
-  FeedPrototypeControls,
-  FEED_VARIANTS,
-  PROTOTYPE_VARIANT_COOKIE,
-} from "~/components/notification-feed.prototype";
-import { PrototypeSwitcher } from "~/components/prototype-switcher";
 
 function getAllUsers() {
   return db.select().from(users).all();
@@ -229,14 +213,6 @@ export async function loader({ request }: Route.LoaderArgs) {
     countryTierInfo,
     countries: COUNTRIES,
     isTeamAdmin: currentUserId ? isTeamAdmin(currentUserId) : false,
-    // PROTOTYPE (notification feed, issue #7)
-    protoFeed: currentUser
-      ? buildPrototypeFeed(
-          currentUser,
-          currentUserId ? isTeamAdmin(currentUserId) : false
-        )
-      : null,
-    protoVariant: readPrototypeVariant(request),
   };
 }
 
@@ -249,42 +225,18 @@ export default function AppLayout({ loaderData }: Route.ComponentProps) {
     countryTierInfo,
     countries,
     isTeamAdmin: userIsTeamAdmin,
-    protoFeed,
-    protoVariant,
   } = loaderData;
-  const [searchParams] = useSearchParams();
-  const variant = searchParams.get("variant") ?? protoVariant;
-  const hasFeed = !!protoFeed;
 
   return (
-    <NotificationFeedProvider key={currentUser?.id ?? "anon"} feed={protoFeed}>
     <div className="flex h-screen overflow-hidden">
       <Sidebar
         currentUser={currentUser}
         recentCourses={recentCourses}
         isTeamAdmin={userIsTeamAdmin}
-        headerSlot={hasFeed && variant === "A" ? <VariantABell /> : null}
-        navSlot={
-          hasFeed && variant === "B" ? (
-            <VariantBNav />
-          ) : hasFeed && variant === "C" ? (
-            <VariantCNav />
-          ) : null
-        }
       />
       <main className="flex-1 overflow-y-auto">
         <Outlet />
       </main>
-      {hasFeed && variant === "D" && <VariantDBell />}
-      {hasFeed && (
-        <PrototypeSwitcher
-          variants={FEED_VARIANTS}
-          current={variant}
-          cookieName={PROTOTYPE_VARIANT_COOKIE}
-        >
-          <FeedPrototypeControls />
-        </PrototypeSwitcher>
-      )}
       <DevUI
         users={users}
         currentUser={currentUser}
@@ -294,6 +246,5 @@ export default function AppLayout({ loaderData }: Route.ComponentProps) {
       />
       <Toaster position="bottom-right" richColors closeButton />
     </div>
-    </NotificationFeedProvider>
   );
 }

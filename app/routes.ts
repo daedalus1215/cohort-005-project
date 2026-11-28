@@ -46,8 +46,6 @@ export default [
     route("admin/refunds", "routes/admin.refunds.tsx"),
     route("settings", "routes/settings.tsx"),
     route("team", "routes/team.tsx"),
-    // PROTOTYPE (notification feed, issue #7): variant C's page.
-    route("notifications", "routes/notifications.prototype.tsx"),
     route("redeem/:code", "routes/redeem.$code.tsx"),
   ]),
   route("signup", "routes/signup.tsx"),
