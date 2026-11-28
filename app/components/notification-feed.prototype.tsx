@@ -2,7 +2,11 @@
 // with ?variant=A|B|C|D on any page inside the app layout, for
 // "What does the notification feed look like in Cadence?" (issue #7).
 //
-//   A  Bell in the sidebar header → popover. Count = unread. Toast with "View".
+//   A  ★ CHOSEN. Bell in the sidebar header → popover. Count = unseen:
+//      opening the popover clears it; rows stay highlighted until read.
+//      Hover a row to mark it read or unread (unread doesn't touch the count).
+//      Toast per new Notification, "View" marks it read; two or more at once
+//      get one summary toast that opens the popover. A toast never marks seen.
 //   B  "Notifications" row in the sidebar nav → side panel. Count = unseen:
 //      opening the panel clears the count, rows stay unread until clicked.
 //      No toast; the row's bell bounces.
@@ -262,8 +266,8 @@ type FeedCtx = {
   markSeen(id: string): void;
   markAllRead(): void;
   markAllSeen(): void;
-  ring(): void;
-  listeners: React.RefObject<Set<(n: ProtoNotification) => void>>;
+  ring(count?: number): void;
+  listeners: React.RefObject<Set<(ns: ProtoNotification[]) => void>>;
 };
 
 const Ctx = createContext<FeedCtx | null>(null);
@@ -274,12 +278,12 @@ export function useFeed() {
   return ctx;
 }
 
-function useRingListener(cb: (n: ProtoNotification) => void) {
+function useRingListener(cb: (ns: ProtoNotification[]) => void) {
   const { listeners } = useFeed();
   const latest = useRef(cb);
   latest.current = cb;
   useEffect(() => {
-    const fn = (n: ProtoNotification) => latest.current(n);
+    const fn = (ns: ProtoNotification[]) => latest.current(ns);
     listeners.current.add(fn);
     return () => {
       listeners.current.delete(fn);
@@ -298,7 +302,7 @@ export function NotificationFeedProvider({
 }) {
   const [items, setItems] = useState<ProtoNotification[]>(feed?.items ?? []);
   const ringIndex = useRef(0);
-  const listeners = useRef(new Set<(n: ProtoNotification) => void>());
+  const listeners = useRef(new Set<(ns: ProtoNotification[]) => void>());
 
   const update = useCallback(
     (fn: (n: ProtoNotification) => ProtoNotification, id?: string) =>
@@ -318,18 +322,17 @@ export function NotificationFeedProvider({
       markAllRead: () =>
         update((n) => ({ ...n, seenAt: n.seenAt ?? stamp(), readAt: n.readAt ?? stamp() })),
       markAllSeen: () => update((n) => ({ ...n, seenAt: n.seenAt ?? stamp() })),
-      ring: () => {
+      ring: (count = 1) => {
         if (!feed || feed.ringPool.length === 0) return;
-        const seed = feed.ringPool[ringIndex.current++ % feed.ringPool.length];
-        const n: ProtoNotification = {
-          ...seed,
-          id: `rung-${Date.now()}`,
+        const ns: ProtoNotification[] = Array.from({ length: count }, (_, i) => ({
+          ...feed.ringPool[ringIndex.current++ % feed.ringPool.length],
+          id: `rung-${Date.now()}-${i}`,
           createdAt: stamp(),
           seenAt: null,
           readAt: null,
-        };
-        setItems((xs) => [n, ...xs]);
-        listeners.current.forEach((cb) => cb(n));
+        }));
+        setItems((xs) => [...ns, ...xs]);
+        listeners.current.forEach((cb) => cb(ns));
       },
       listeners,
     }),
@@ -364,34 +367,46 @@ const navRow = (active: boolean) =>
 // ─── Variant A: sidebar-header bell → popover ────────────────────────────
 
 export function VariantABell() {
-  const { items, unreadCount, markRead, markAllRead } = useFeed();
-  const [open, setOpen] = useState(false);
+  const { items, unreadCount, unseenCount, markRead, markUnread, markAllRead, markAllSeen } =
+    useFeed();
+  const [open, setOpenState] = useState(false);
   const navigate = useNavigate();
+  const setOpen = (o: boolean) => {
+    setOpenState(o);
+    if (o) markAllSeen();
+  };
 
-  useRingListener((n) => {
-    toast(plainText(n), {
-      action: {
-        label: "View",
-        onClick: () => {
-          markRead(n.id);
-          navigate(hrefFor(n));
+  useRingListener((ns) => {
+    if (ns.length === 1) {
+      const [n] = ns;
+      toast(plainText(n), {
+        action: {
+          label: "View",
+          onClick: () => {
+            markRead(n.id);
+            navigate(hrefFor(n));
+          },
         },
-      },
-    });
+      });
+    } else {
+      toast(`${ns.length} new notifications`, {
+        action: { label: "Open", onClick: () => setOpen(true) },
+      });
+    }
   });
 
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger asChild>
         <button
-          aria-label={`Notifications, ${unreadCount} unread`}
+          aria-label={`Notifications, ${unseenCount} new`}
           className={cn(
             "relative rounded-md p-1.5 text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
             open && "bg-sidebar-accent text-sidebar-accent-foreground"
           )}
         >
           <Bell className="size-4" />
-          <CountBadge count={unreadCount} className="absolute -top-1 -right-1" />
+          <CountBadge count={unseenCount} className="absolute -top-1 -right-1" />
         </button>
       </Popover.Trigger>
       <Popover.Portal>
@@ -418,7 +433,7 @@ export function VariantABell() {
           ) : (
             <ul className="max-h-[28rem] divide-y overflow-y-auto">
               {items.map((n) => (
-                <li key={n.id}>
+                <li key={n.id} className="group relative">
                   <button
                     onClick={() => {
                       markRead(n.id);
@@ -426,7 +441,7 @@ export function VariantABell() {
                       navigate(hrefFor(n));
                     }}
                     className={cn(
-                      "flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-accent",
+                      "flex w-full items-start gap-3 px-4 py-3 pr-10 text-left transition-colors hover:bg-accent",
                       !n.readAt && "bg-primary/5"
                     )}
                   >
@@ -440,8 +455,17 @@ export function VariantABell() {
                       </p>
                       <When iso={n.createdAt} />
                     </div>
-                    {!n.readAt && (
-                      <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" aria-label="Unread" />
+                  </button>
+                  <button
+                    onClick={() => (n.readAt ? markUnread(n.id) : markRead(n.id))}
+                    title={n.readAt ? "Mark as unread" : "Mark as read"}
+                    aria-label={n.readAt ? "Mark as unread" : "Mark as read"}
+                    className="absolute top-3 right-3 flex size-6 items-center justify-center rounded-full hover:bg-background"
+                  >
+                    {n.readAt ? (
+                      <span className="size-2 rounded-full ring-1 ring-muted-foreground/50 opacity-0 group-hover:opacity-100" />
+                    ) : (
+                      <span className="size-2 rounded-full bg-primary" />
                     )}
                   </button>
                 </li>
@@ -504,9 +528,9 @@ export function VariantBNav() {
   openRef.current = open;
   const navigate = useNavigate();
 
-  useRingListener((n) => {
+  useRingListener((ns) => {
     if (openRef.current) {
-      markSeen(n.id);
+      ns.forEach((n) => markSeen(n.id));
     } else {
       setBounce(true);
       setTimeout(() => setBounce(false), 2000);
@@ -629,16 +653,18 @@ export function VariantCNav() {
   const { unreadCount, markRead } = useFeed();
   const navigate = useNavigate();
 
-  useRingListener((n) => {
-    toast(plainText(n), {
-      action: {
-        label: "View",
-        onClick: () => {
-          markRead(n.id);
-          navigate(hrefFor(n));
+  useRingListener((ns) => {
+    ns.forEach((n) =>
+      toast(plainText(n), {
+        action: {
+          label: "View",
+          onClick: () => {
+            markRead(n.id);
+            navigate(hrefFor(n));
+          },
         },
-      },
-    });
+      })
+    );
   });
 
   return (
@@ -758,7 +784,7 @@ export function VariantDBell() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
 
-  useRingListener((n) => {
+  useRingListener((ns) => ns.forEach((n) => {
     toast.custom(
       (id) => (
         <button
@@ -782,7 +808,7 @@ export function VariantDBell() {
       ),
       { duration: 8000 }
     );
-  });
+  }));
 
   const unread = items.filter((n) => !n.readAt);
   const earlier = items.filter((n) => n.readAt);
@@ -877,11 +903,18 @@ export function FeedPrototypeControls() {
   return (
     <>
       <button
-        onClick={ring}
+        onClick={() => ring()}
         className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold hover:bg-white/25"
         title="Pretend Knock rang: a new Notification arrives in this tab"
       >
         🔔 Ring
+      </button>
+      <button
+        onClick={() => ring(3)}
+        className="rounded-full bg-white/15 px-2 py-1 text-xs font-semibold hover:bg-white/25"
+        title="Three arrive at once, like a hidden tab catching up"
+      >
+        ×3
       </button>
       <span className="font-mono text-[11px] text-white/70">
         unread {unreadCount} · unseen {unseenCount} · total {items.length}
@@ -893,7 +926,7 @@ export function FeedPrototypeControls() {
 export const PROTOTYPE_VARIANT_COOKIE = "proto-feed-variant";
 
 export const FEED_VARIANTS = [
-  { key: "A", name: "Sidebar bell → popover" },
+  { key: "A", name: "★ Sidebar bell → popover, seen ≠ read" },
   { key: "B", name: "Nav row → side panel, seen ≠ read" },
   { key: "C", name: "Nav row → its own page" },
   { key: "D", name: "Bell over the page, toast is the item" },
