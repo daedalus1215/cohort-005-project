@@ -112,3 +112,11 @@ _Avoid_: Response
 **Notification**:
 A message in one person's in-app feed telling them that something which concerns them has happened. Each person has their own, and reads it or not on their own.
 _Avoid_: Alert, Message, Activity
+
+**Seen**:
+A Notification whose person has opened their feed since it arrived, whether or not they opened the Notification itself. It stays Seen even if it is later marked unread.
+_Avoid_: Viewed, Delivered
+
+**Read**:
+A Notification its person has opened, or marked as read. It can be marked unread again, and a Read Notification is always Seen.
+_Avoid_: Opened, Acknowledged, Dismissed
