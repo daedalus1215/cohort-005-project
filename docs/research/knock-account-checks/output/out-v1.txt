@@ -1,0 +1,79 @@
+GET /v1/messages?page_size=50 [secret key] -> 200
+GET /v1/users?page_size=50 [secret key] -> 200
+{
+  "before": {
+    "messagesTotal": 4,
+    "messages": [
+      {
+        "inserted_at": "2026-11-28T18:13:36.416622Z",
+        "source": "wayfinder-probe",
+        "recipient": "<non-probe user B>",
+        "status": "delivered",
+        "engagement_statuses": []
+      },
+      {
+        "inserted_at": "2026-11-28T13:44:58.604135Z",
+        "source": "wayfinder-probe",
+        "recipient": "<non-probe user B>",
+        "status": "delivered",
+        "engagement_statuses": []
+      },
+      {
+        "inserted_at": "2026-11-28T13:37:45.818991Z",
+        "source": "wayfinder-probe",
+        "recipient": "<non-probe user B>",
+        "status": "delivered",
+        "engagement_statuses": []
+      },
+      {
+        "inserted_at": "2026-11-28T13:35:46.401364Z",
+        "source": "wayfinder-probe",
+        "recipient": "<non-probe user A>",
+        "status": "delivered",
+        "engagement_statuses": []
+      }
+    ],
+    "usersTotal": 2,
+    "userIds": [
+      "<non-probe user A>",
+      "<non-probe user B>"
+    ]
+  }
+}
+POST /v1/workflows/wayfinder-probe/trigger [secret key] -> 200
+{
+  "triggerStatus": 200,
+  "response": {
+    "workflow_run_id": "216b86f7-abc2-5a44-a0a5-a24aa7c0e18a"
+  }
+}
+GET /v1/users/wayfinder-probe-verify/feeds/<feed-channel> [public key] -> 200
+GET /v1/users/wayfinder-probe-verify/feeds/<feed-channel> [public key] -> 200
+{
+  "feedItem": {
+    "id": "3MkLczecZn1K10wrwHMhzYyGZ5A",
+    "source": "wayfinder-probe",
+    "blocks": [
+      {
+        "content": "Hey **Probe: {{ data.text }} 👋 - there's a new activity in your workspace.**",
+        "name": "body",
+        "rendered": "<p>Hey <strong>Probe: verify 👋 - there's a new activity in your workspace.</strong></p>",
+        "type": "markdown"
+      },
+      {
+        "content": "",
+        "name": "action_url",
+        "rendered": "",
+        "type": "text"
+      }
+    ],
+    "data": {
+      "text": "verify"
+    },
+    "inserted_at": "2026-11-28T18:15:01.376787Z",
+    "seen_at": null,
+    "read_at": null,
+    "interacted_at": null,
+    "archived_at": null
+  }
+}

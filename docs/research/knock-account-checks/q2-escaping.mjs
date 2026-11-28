@@ -8,8 +8,8 @@ import { knockApi, feedAsBrowser, trigger, log, waitFor } from "./lib.mjs";
 
 const USER = "wayfinder-probe-q2";
 const payloads = {
-  html: `<script>alert(1)</script> <img src=x onerror=alert(2)> <b>bold</b> & "dq" 'sq'`,
-  markdown: `**bold** _em_ [js](javascript:alert(3)) [web](https://example.com) <u>u</u>`,
+  html: `<script>alert(1)</script> <img src=x onerror=alert(2)> <b>bold</b> & &amp; &lt;i&gt; "dq" 'sq'`,
+  markdown: `**bold** _em_ [js](javascript:alert(3)) [web](https://example.com) <u>u</u> \`code\``,
 };
 
 for (const [kind, text] of Object.entries(payloads)) {

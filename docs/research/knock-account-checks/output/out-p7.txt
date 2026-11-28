@@ -1,0 +1,57 @@
+GET /v1/users/wayfinder-probe-q3/feeds/<feed-channel> [public key] -> 200
+{
+  "label": "before delete",
+  "feedStatus": 200,
+  "entries": 2,
+  "meta": {
+    "total_count": 2,
+    "__typename": "FeedMetadata",
+    "unread_count": 0,
+    "unseen_count": 2
+  }
+}
+DELETE /v1/users/wayfinder-probe-q3 [secret key] -> 204
+GET /v1/users/wayfinder-probe-q3/feeds/<feed-channel> [public key] -> 200
+{
+  "label": "after delete",
+  "feedStatus": 200,
+  "entries": 0,
+  "meta": {
+    "total_count": 0,
+    "__typename": "FeedMetadata",
+    "unread_count": 0,
+    "unseen_count": 0
+  }
+}
+GET /v1/messages/3MkM2UJOFZ3ZTdR9kRYliEOnBY4 [secret key] -> 200
+{
+  "message": "3MkM2UJOFZ3ZTdR9kRYliEOnBY4",
+  "statusAfterUserDelete": 200,
+  "recipient": "wayfinder-probe-q3",
+  "read_at": "2026-11-28T18:18:28.371337Z"
+}
+GET /v1/messages/3MkM2SbNGLzaWT3QKEhTmtmOTcL [secret key] -> 200
+{
+  "message": "3MkM2SbNGLzaWT3QKEhTmtmOTcL",
+  "statusAfterUserDelete": 200,
+  "recipient": "wayfinder-probe-q3",
+  "read_at": "2026-11-28T18:18:26.334981Z"
+}
+PUT /v1/users/wayfinder-probe-q3 [secret key] -> 200
+GET /v1/users/wayfinder-probe-q3/feeds/<feed-channel> [public key] -> 200
+{
+  "label": "after re-identify with the same id",
+  "feedStatus": 200,
+  "entries": 2,
+  "meta": {
+    "total_count": 2,
+    "__typename": "FeedMetadata",
+    "unread_count": 0,
+    "unseen_count": 2
+  }
+}
+{
+  "oldItemsBack": 2,
+  "of": 2
+}
+DELETE /v1/users/wayfinder-probe-q3 [secret key] -> 204

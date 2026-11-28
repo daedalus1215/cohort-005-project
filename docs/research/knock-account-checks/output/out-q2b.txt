@@ -1,0 +1,119 @@
+GET /v1/users/wayfinder-probe-q2/feeds/<feed-channel> [public key] -> 200
+{
+  "query": {},
+  "items": [
+    {
+      "id": "3MkLtpG4zs5waj1bICox52tmBsv",
+      "data": {
+        "kind": "markdown",
+        "nested": {
+          "a": 1,
+          "list": [
+            1,
+            2
+          ]
+        },
+        "refundRequestId": 913,
+        "text": "**bold** _em_ [js](javascript:alert(3)) [web](https://example.com) <u>u</u> `code`"
+      },
+      "actors": 0
+    },
+    {
+      "id": "3MkLtlwGNUaybvoJUCOgeDyqBj2",
+      "data": {
+        "kind": "html",
+        "nested": {
+          "a": 1,
+          "list": [
+            1,
+            2
+          ]
+        },
+        "refundRequestId": 913,
+        "text": "<script>alert(1)</script> <img src=x onerror=alert(2)> <b>bold</b> & &amp; &lt;i&gt; \"dq\" 'sq'"
+      },
+      "actors": 0
+    }
+  ]
+}
+GET /v1/users/wayfinder-probe-q2/feeds/<feed-channel>?mode=compact [public key] -> 200
+{
+  "query": {
+    "mode": "compact"
+  },
+  "items": [
+    {
+      "id": "3MkLtpG4zs5waj1bICox52tmBsv",
+      "data": {
+        "kind": "markdown",
+        "refundRequestId": 913,
+        "text": "**bold** _em_ [js](javascript:alert(3)) [web](https://example.com) <u>u</u> `code`"
+      },
+      "actors": 0
+    },
+    {
+      "id": "3MkLtlwGNUaybvoJUCOgeDyqBj2",
+      "data": {
+        "kind": "html",
+        "refundRequestId": 913,
+        "text": "<script>alert(1)</script> <img src=x onerror=alert(2)> <b>bold</b> & &amp; &lt;i&gt; \"dq\" 'sq'"
+      },
+      "actors": 0
+    }
+  ]
+}
+GET /v1/users/wayfinder-probe-q2/feeds/<feed-channel>?mode=rich [public key] -> 200
+{
+  "query": {
+    "mode": "rich"
+  },
+  "items": [
+    {
+      "id": "3MkLtpG4zs5waj1bICox52tmBsv",
+      "data": {
+        "kind": "markdown",
+        "nested": {
+          "a": 1,
+          "list": [
+            1,
+            2
+          ]
+        },
+        "refundRequestId": 913,
+        "text": "**bold** _em_ [js](javascript:alert(3)) [web](https://example.com) <u>u</u> `code`"
+      },
+      "actors": 0
+    },
+    {
+      "id": "3MkLtlwGNUaybvoJUCOgeDyqBj2",
+      "data": {
+        "kind": "html",
+        "nested": {
+          "a": 1,
+          "list": [
+            1,
+            2
+          ]
+        },
+        "refundRequestId": 913,
+        "text": "<script>alert(1)</script> <img src=x onerror=alert(2)> <b>bold</b> & &amp; &lt;i&gt; \"dq\" 'sq'"
+      },
+      "actors": 0
+    }
+  ]
+}
+GET /v1/users/wayfinder-probe-q2/feeds/<feed-channel> [public key] -> 200
+GET /v1/messages/3MkLtpG4zs5waj1bICox52tmBsv/content [secret key] -> 200
+{
+  "id": "3MkLtpG4zs5waj1bICox52tmBsv",
+  "kind": "markdown",
+  "contentStatus": 200,
+  "rendered": "<p>Hey <strong>Probe: </strong>bold<strong> <em>em</em> <a href=\"javascript:alert(3)\">js</a> <a href=\"https://example.com\">web</a> <u>u</u> <code class=\"inline\">code</code> 👋 - there's a new activity in your workspace.</strong></p>"
+}
+GET /v1/messages/3MkLtlwGNUaybvoJUCOgeDyqBj2/content [secret key] -> 200
+{
+  "id": "3MkLtlwGNUaybvoJUCOgeDyqBj2",
+  "kind": "html",
+  "contentStatus": 200,
+  "rendered": "<p>Hey <strong>Probe: <script>alert(1)</script> <img src=x onerror=alert(2)> <b>bold</b> & &amp; &lt;i&gt; \"dq\" 'sq' 👋 - there's a new activity in your workspace.</strong></p>"
+}

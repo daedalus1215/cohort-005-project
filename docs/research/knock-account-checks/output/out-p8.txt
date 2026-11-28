@@ -1,0 +1,8 @@
+GET /v1/messages?page_size=50 [secret key] -> 200
+{
+  "total": 4,
+  "toDeletedProbeUsers": 0,
+  "probeRecipients": [],
+  "others": 4,
+  "oldestInsertedAt": "2026-11-28T13:35:46.401364Z"
+}

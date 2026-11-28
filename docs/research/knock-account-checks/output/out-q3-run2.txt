@@ -1,0 +1,167 @@
+POST /v1/workflows/wayfinder-probe/trigger [secret key] -> 200
+{
+  "text": "Q3 a node-sdk single",
+  "triggerStatus": 200,
+  "response": {
+    "workflow_run_id": "eb83bf62-7dda-5585-94cf-fea81a9472cd"
+  }
+}
+POST /v1/workflows/wayfinder-probe/trigger [secret key] -> 200
+{
+  "text": "Q3 b rest batch",
+  "triggerStatus": 200,
+  "response": {
+    "workflow_run_id": "5fa1fea0-0eee-5921-8495-9299de5e02bb"
+  }
+}
+GET /v1/users/wayfinder-probe-q3/feeds/<feed-channel> [public key] -> 200
+GET /v1/users/wayfinder-probe-q3/feeds/<feed-channel> [public key] -> 200
+GET /v1/users/wayfinder-probe-q3/feeds/<feed-channel> [public key] -> 200
+[node sdk] GET /v1/messages/3MkM2SbNGLzaWT3QKEhTmtmOTcL -> 200
+GET /v1/users/wayfinder-probe-q3/feeds/<feed-channel> [public key] -> 200
+[node sdk] GET /v1/messages/3MkM2UJOFZ3ZTdR9kRYliEOnBY4 -> 200
+GET /v1/users/wayfinder-probe-q3/feeds/<feed-channel> [public key] -> 200
+{
+  "before": {
+    "meta": {
+      "total_count": 2,
+      "__typename": "FeedMetadata",
+      "unread_count": 2,
+      "unseen_count": 2
+    },
+    "a": {
+      "message": {
+        "seen_at": null,
+        "read_at": null,
+        "interacted_at": null,
+        "archived_at": null,
+        "link_clicked_at": null,
+        "clicked_at": null,
+        "engagement_statuses": []
+      },
+      "feedItem": {
+        "seen_at": null,
+        "read_at": null,
+        "interacted_at": null,
+        "archived_at": null,
+        "link_clicked_at": null,
+        "clicked_at": null
+      }
+    },
+    "b": {
+      "message": {
+        "seen_at": null,
+        "read_at": null,
+        "interacted_at": null,
+        "archived_at": null,
+        "link_clicked_at": null,
+        "clicked_at": null,
+        "engagement_statuses": []
+      },
+      "feedItem": {
+        "seen_at": null,
+        "read_at": null,
+        "interacted_at": null,
+        "archived_at": null,
+        "link_clicked_at": null,
+        "clicked_at": null
+      }
+    }
+  }
+}
+[node sdk] PUT /v1/messages/3MkM2SbNGLzaWT3QKEhTmtmOTcL/interacted -> 200
+[node sdk] GET /v1/messages/3MkM2SbNGLzaWT3QKEhTmtmOTcL -> 200
+GET /v1/users/wayfinder-probe-q3/feeds/<feed-channel> [public key] -> 200
+GET /v1/users/wayfinder-probe-q3/feeds/<feed-channel> [public key] -> 200
+{
+  "path": "a: knock.messages.markAsInteracted (PUT /v1/messages/:id/interacted, secret key)",
+  "response": {
+    "seen_at": null,
+    "read_at": "2026-11-28T18:18:26.334981Z",
+    "interacted_at": "2026-11-28T18:18:26.344981Z",
+    "archived_at": null,
+    "link_clicked_at": null,
+    "clicked_at": null,
+    "engagement_statuses": [
+      "read",
+      "interacted"
+    ]
+  },
+  "after": {
+    "message": {
+      "seen_at": null,
+      "read_at": "2026-11-28T18:18:26.334981Z",
+      "interacted_at": "2026-11-28T18:18:26.344981Z",
+      "archived_at": null,
+      "link_clicked_at": null,
+      "clicked_at": null,
+      "engagement_statuses": [
+        "read",
+        "interacted"
+      ]
+    },
+    "feedItem": {
+      "seen_at": null,
+      "read_at": "2026-11-28T18:18:26.334981Z",
+      "interacted_at": "2026-11-28T18:18:26.344981Z",
+      "archived_at": null,
+      "link_clicked_at": null,
+      "clicked_at": null
+    }
+  },
+  "meta": {
+    "total_count": 2,
+    "__typename": "FeedMetadata",
+    "unread_count": 1,
+    "unseen_count": 2
+  }
+}
+POST /v1/messages/batch/interacted [secret key] -> 200
+[node sdk] GET /v1/messages/3MkM2UJOFZ3ZTdR9kRYliEOnBY4 -> 200
+GET /v1/users/wayfinder-probe-q3/feeds/<feed-channel> [public key] -> 200
+GET /v1/users/wayfinder-probe-q3/feeds/<feed-channel> [public key] -> 200
+{
+  "path": "b: POST /v1/messages/batch/interacted (secret key)",
+  "response": [
+    {
+      "seen_at": null,
+      "read_at": "2026-11-28T18:18:28.371337Z",
+      "interacted_at": "2026-11-28T18:18:28.381337Z",
+      "archived_at": null,
+      "link_clicked_at": null,
+      "clicked_at": null,
+      "engagement_statuses": [
+        "read",
+        "interacted"
+      ]
+    }
+  ],
+  "after": {
+    "message": {
+      "seen_at": null,
+      "read_at": "2026-11-28T18:18:28.371337Z",
+      "interacted_at": "2026-11-28T18:18:28.381337Z",
+      "archived_at": null,
+      "link_clicked_at": null,
+      "clicked_at": null,
+      "engagement_statuses": [
+        "read",
+        "interacted"
+      ]
+    },
+    "feedItem": {
+      "seen_at": null,
+      "read_at": "2026-11-28T18:18:28.371337Z",
+      "interacted_at": "2026-11-28T18:18:28.381337Z",
+      "archived_at": null,
+      "link_clicked_at": null,
+      "clicked_at": null
+    }
+  },
+  "meta": {
+    "total_count": 2,
+    "__typename": "FeedMetadata",
+    "unread_count": 0,
+    "unseen_count": 2
+  }
+}

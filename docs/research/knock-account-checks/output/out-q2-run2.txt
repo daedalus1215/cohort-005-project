@@ -1,0 +1,128 @@
+POST /v1/workflows/wayfinder-probe/trigger [secret key] -> 200
+{
+  "kind": "html",
+  "triggerStatus": 200,
+  "response": {
+    "workflow_run_id": "76980f82-b15a-5f6c-a17e-fa6afecaf1d7"
+  }
+}
+POST /v1/workflows/wayfinder-probe/trigger [secret key] -> 200
+{
+  "kind": "markdown",
+  "triggerStatus": 200,
+  "response": {
+    "workflow_run_id": "4aaa0dcb-9e3a-5b31-b093-c507029e1439"
+  }
+}
+GET /v1/users/wayfinder-probe-q2/feeds/<feed-channel> [public key] -> 200
+GET /v1/users/wayfinder-probe-q2/feeds/<feed-channel> [public key] -> 200
+GET /v1/users/wayfinder-probe-q2/feeds/<feed-channel>?mode=rich [public key] -> 200
+GET /v1/messages/3MkLtpG4zs5waj1bICox52tmBsv/content [secret key] -> 404
+{
+  "id": "3MkLtpG4zs5waj1bICox52tmBsv",
+  "sent": "**bold** _em_ [js](javascript:alert(3)) [web](https://example.com) <u>u</u> `code`",
+  "blocks": [
+    {
+      "content": "Hey **Probe: {{ data.text }} 👋 - there's a new activity in your workspace.**",
+      "name": "body",
+      "rendered": "<p>Hey <strong>Probe: </strong>bold<strong> <em>em</em> <a href=\"javascript:alert(3)\">js</a> <a href=\"https://example.com\">web</a> <u>u</u> <code class=\"inline\">code</code> 👋 - there's a new activity in your workspace.</strong></p>",
+      "type": "markdown"
+    },
+    {
+      "content": "",
+      "name": "action_url",
+      "rendered": "",
+      "type": "text"
+    }
+  ],
+  "compactData": {
+    "kind": "markdown",
+    "nested": {
+      "a": 1,
+      "list": [
+        1,
+        2
+      ]
+    },
+    "refundRequestId": 913,
+    "text": "**bold** _em_ [js](javascript:alert(3)) [web](https://example.com) <u>u</u> `code`"
+  },
+  "richData": {
+    "kind": "markdown",
+    "nested": {
+      "a": 1,
+      "list": [
+        1,
+        2
+      ]
+    },
+    "refundRequestId": 913,
+    "text": "**bold** _em_ [js](javascript:alert(3)) [web](https://example.com) <u>u</u> `code`"
+  },
+  "serverContent": {
+    "code": "resource_missing",
+    "message": "The resource you requested does not exist",
+    "status": 404,
+    "type": "api_error"
+  }
+}
+GET /v1/messages/3MkLtlwGNUaybvoJUCOgeDyqBj2/content [secret key] -> 200
+{
+  "id": "3MkLtlwGNUaybvoJUCOgeDyqBj2",
+  "sent": "<script>alert(1)</script> <img src=x onerror=alert(2)> <b>bold</b> & &amp; &lt;i&gt; \"dq\" 'sq'",
+  "blocks": [
+    {
+      "content": "Hey **Probe: {{ data.text }} 👋 - there's a new activity in your workspace.**",
+      "name": "body",
+      "rendered": "<p>Hey <strong>Probe: <script>alert(1)</script> <img src=x onerror=alert(2)> <b>bold</b> & &amp; &lt;i&gt; \"dq\" 'sq' 👋 - there's a new activity in your workspace.</strong></p>",
+      "type": "markdown"
+    },
+    {
+      "content": "",
+      "name": "action_url",
+      "rendered": "",
+      "type": "text"
+    }
+  ],
+  "compactData": {
+    "kind": "html",
+    "nested": {
+      "a": 1,
+      "list": [
+        1,
+        2
+      ]
+    },
+    "refundRequestId": 913,
+    "text": "<script>alert(1)</script> <img src=x onerror=alert(2)> <b>bold</b> & &amp; &lt;i&gt; \"dq\" 'sq'"
+  },
+  "richData": {
+    "kind": "html",
+    "nested": {
+      "a": 1,
+      "list": [
+        1,
+        2
+      ]
+    },
+    "refundRequestId": 913,
+    "text": "<script>alert(1)</script> <img src=x onerror=alert(2)> <b>bold</b> & &amp; &lt;i&gt; \"dq\" 'sq'"
+  },
+  "serverContent": {
+    "blocks": [
+      {
+        "content": "Hey **Probe: {{ data.text }} 👋 - there's a new activity in your workspace.**",
+        "name": "body",
+        "rendered": "<p>Hey <strong>Probe: <script>alert(1)</script> <img src=x onerror=alert(2)> <b>bold</b> & &amp; &lt;i&gt; \"dq\" 'sq' 👋 - there's a new activity in your workspace.</strong></p>",
+        "type": "markdown"
+      },
+      {
+        "content": "",
+        "name": "action_url",
+        "rendered": "",
+        "type": "text"
+      }
+    ],
+    "__typename": "MessageInAppFeedContent"
+  }
+}

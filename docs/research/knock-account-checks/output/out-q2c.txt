@@ -1,0 +1,55 @@
+{
+  "cells": [
+    {
+      "innerHTML": "<div class=\"rnf-notification-cell__inner\"><div class=\"rnf-notification-cell__unread-dot\"></div><div class=\"rnf-notification-cell__content-outer\"><div class=\"rnf-notification-cell__content\"><p>Hey <strong>Probe: </strong>bold<strong> <em>em</em> <a href=\"javascript:alert(3)\">js</a> <a href=\"https://example.com\">web</a> <u>u</u> <code class=\"inline\">code</code> 👋 - there's a new activity in your wo",
+      "scriptTags": 0,
+      "imgOnerror": [],
+      "jsLinks": [
+        "javascript:alert(3)"
+      ]
+    },
+    {
+      "innerHTML": "<div class=\"rnf-notification-cell__inner\"><div class=\"rnf-notification-cell__unread-dot\"></div><div class=\"rnf-notification-cell__content-outer\"><div class=\"rnf-notification-cell__content\"><p>Hey <strong>Probe: <script>alert(1)</script> <img src=\"x\" onerror=\"alert(2)\"> <b>bold</b> &amp; &amp; &lt;i&gt; \"dq\" 'sq' 👋 - there's a new activity in your workspace.</strong></p></div><span class=\"rnf-noti",
+      "scriptTags": 1,
+      "imgOnerror": [
+        "alert(2)"
+      ],
+      "jsLinks": []
+    }
+  ],
+  "alertsAfterRender": [
+    "2"
+  ]
+}
+GET /v1/users/wayfinder-probe-q2/feeds/<feed-channel> [public key] -> 200
+[node sdk] GET /v1/messages/3MkLtpG4zs5waj1bICox52tmBsv -> 200
+[node sdk] GET /v1/messages/3MkLtpG4zs5waj1bICox52tmBsv -> 200
+{
+  "alertsAfterClick": [
+    "2",
+    "3",
+    "2"
+  ],
+  "url": "http://127.0.0.1:<port>/",
+  "markdownMessageBeforeClick": {
+    "seen_at": null,
+    "read_at": null,
+    "interacted_at": null,
+    "archived_at": null,
+    "link_clicked_at": null,
+    "clicked_at": null,
+    "engagement_statuses": []
+  },
+  "markdownMessageAfterClick": {
+    "seen_at": null,
+    "read_at": "2026-11-28T18:17:58.155938Z",
+    "interacted_at": "2026-11-28T18:17:58.165938Z",
+    "archived_at": null,
+    "link_clicked_at": null,
+    "clicked_at": null,
+    "engagement_statuses": [
+      "read",
+      "interacted"
+    ]
+  }
+}

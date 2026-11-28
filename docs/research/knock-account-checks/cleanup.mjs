@@ -6,7 +6,7 @@ import { knockApi, log } from "./lib.mjs";
 const known = [
   "wayfinder-probe-none", "wayfinder-probe-bare", "wayfinder-probe-keycheck", "wayfinder-probe-unused",
   "wayfinder-probe-envcheck", "wayfinder-probe-q1", "wayfinder-probe-q2", "wayfinder-probe-q3",
-  "wayfinder-probe-ssr-a", "wayfinder-probe-ssr-b", "wayfinder-probe-ssr-c", "wayfinder-probe-ssr-d", "wayfinder-probe-ssr-e",
+  "wayfinder-probe-ssr-a", "wayfinder-probe-ssr-b", "wayfinder-probe-ssr-c", "wayfinder-probe-ssr-d", "wayfinder-probe-ssr-e", "wayfinder-probe-verify",
 ];
 
 const listed = [];

@@ -1,0 +1,50 @@
+   0.1s  browser        Chromium 158.0.8127.36, headless
+   0.2s  console        [Knock] Initialized Knock instance
+   0.2s  console        [Knock] Authenticated with userId wayfinder-probe-q1
+   0.2s  console        [Knock] Identifying user wayfinder-probe-q1 inline
+   0.3s  http →         PUT /v1/users/wayfinder-probe-q1
+   0.3s  console        [Knock] [Feed] Initialized a feed on channel <feed-channel>
+   0.3s  console        [Knock] [Feed] Connecting to real-time service
+   0.3s  http →         POST /v1/sockets/connect
+   0.3s  http →         GET /v1/users/wayfinder-probe-q1/feeds/<feed-channel>/settings
+   0.3s  http →         GET /v1/users/wayfinder-probe-q1/feeds/<feed-channel>?archived=exclude&mode=compact&status=all
+   0.7s  http ←         200 GET /v1/users/wayfinder-probe-q1/feeds/<feed-channel>/settings
+   0.7s  http ←         200 POST /v1/sockets/connect
+   0.7s  http ←         200 GET /v1/users/wayfinder-probe-q1/feeds/<feed-channel>
+   0.7s  ws created     207108.11 api.knock.app/ws/v1/websocket
+   0.7s  http ←         200 PUT /v1/users/wayfinder-probe-q1
+   0.9s  ws handshake   207108.11 101
+   0.9s  ws sent →      207108.11 feeds:<feed-channel>:wayfinder-probe-q1 phx_join {"client_zM83Id3PobopTYN6shyV1":{"archived":"exclude","mode":"compact"}}
+   0.9s  ws recv ←      207108.11 feeds:<feed-channel>:wayfinder-probe-q1 phx_reply {"status":"ok","response":{}}
+   3.3s  state          {"ids":[],"texts":[],"metadata":{"total_count":0,"__typename":"FeedMetadata","unread_count":0,"unseen_count":0},"networkStatus":"ready","hidden":false}
+   3.3s  Q4             {"prebuiltFooter":"Powered by Knock","prebuiltFooterHref":"https://knock.app?utm_source=powered-by-knock&utm_medium=referral&utm_campaign=knock-branding-feed","headlessHasFooter":false,"anyPoweredByOutsidePrebuilt":false}
+POST /v1/workflows/wayfinder-probe/trigger [secret key] -> 200
+   3.6s  trigger        M1 visible -> 200 {"workflow_run_id":"2586ca24-b36e-569d-ad95-69ea93629de1"}
+   4.2s  console        [Knock] [Feed] Received new real-time message
+   4.2s  http →         GET /v1/users/wayfinder-probe-q1/feeds/<feed-channel>?archived=exclude&mode=compact
+   4.2s  ws recv ←      207108.11 feeds:<feed-channel>:wayfinder-probe-q1 new-message {"data":{"client_zM83Id3PobopTYN6shyV1":{"metadata":{"total_count":0,"unread_count":0,"unseen_count":0}}},"metadata":{"total_count":0,"unread_count":0,"unseen_count":0},"event":"new-message","attn":["client_zM83Id3PobopT
+   4.3s  http ←         200 GET /v1/users/wayfinder-probe-q1/feeds/<feed-channel>
+   4.7s  state          {"ids":["3MkLhwrx04k187nC8f8VqxXqbad"],"texts":["M1 visible"],"metadata":{"total_count":1,"__typename":"FeedMetadata","unread_count":1,"unseen_count":1},"networkStatus":"ready","hidden":false}
+   4.7s  hidden         document.hidden = true, visibilitychange dispatched
+  34.7s  ws closed      207108.11
+  35.2s  measure        socket closed 30.1s after hide
+POST /v1/workflows/wayfinder-probe/trigger [secret key] -> 200
+  35.4s  trigger        M2 while hidden -> 200 {"workflow_run_id":"20dcb9be-8cbc-5b92-bf55-d18dda7593ff"}
+  50.4s  state          while hidden: {"ids":["3MkLhwrx04k187nC8f8VqxXqbad"],"texts":["M1 visible"],"metadata":{"total_count":1,"__typename":"FeedMetadata","unread_count":1,"unseen_count":1},"networkStatus":"ready","hidden":true}
+  50.4s  visible        document.hidden = false, visibilitychange dispatched
+  50.4s  ws created     207108.13 api.knock.app/ws/v1/websocket
+  51.0s  ws handshake   207108.13 101
+  51.0s  ws sent →      207108.13 feeds:<feed-channel>:wayfinder-probe-q1 phx_join {"client_zM83Id3PobopTYN6shyV1":{"archived":"exclude","mode":"compact"}}
+  51.0s  ws recv ←      207108.13 feeds:<feed-channel>:wayfinder-probe-q1 phx_reply {"status":"ok","response":{}}
+  81.3s  timeout        M2 in store without reload (30s)
+  81.3s  state          after visible: {"ids":["3MkLhwrx04k187nC8f8VqxXqbad"],"texts":["M1 visible"],"metadata":{"total_count":1,"__typename":"FeedMetadata","unread_count":1,"unseen_count":1},"networkStatus":"ready","hidden":false}
+  81.3s  measure        feed GETs after becoming visible: 0
+POST /v1/workflows/wayfinder-probe/trigger [secret key] -> 200
+  81.7s  trigger        M3 visible after return -> 200 {"workflow_run_id":"841fb63c-8e76-5f86-b3f0-57dba8b06d3e"}
+  82.2s  console        [Knock] [Feed] Received new real-time message
+  82.2s  http →         GET /v1/users/wayfinder-probe-q1/feeds/<feed-channel>?archived=exclude&mode=compact&before=g3QAAAABdwtpbnNlcnRlZF9hdHQAAAANdwpfX3N0cnVjdF9fdw9FbGl4aXIuRGF0ZVRpbWV3CGNhbGVuZGFydxNFbGl4aXIuQ2FsZW5kYXIuSVNPdwNkYXlhHHcEaG91cmESdwttaWNyb3NlY29uZGgCYgAKKoBhBncGbWludXRlYQ93BW1vbnRoYQt3BnNlY29uZGEpdwpzdGRfb2Zmc2V0YQB3CXRpbWVfem9uZW0AAAAHRXRjL1VUQ3cKdXRjX29mZnNldGEAdwR5ZWFyYgAAB-p3CXpvbmVfYWJicm0AAAADVVRD
+  82.2s  ws recv ←      207108.13 feeds:<feed-channel>:wayfinder-probe-q1 new-message {"data":{"client_zM83Id3PobopTYN6shyV1":{"metadata":{"total_count":2,"unread_count":2,"unseen_count":2}}},"metadata":{"total_count":2,"unread_count":2,"unseen_count":2},"event":"new-message","attn":["client_zM83Id3PobopT
+  82.7s  http ←         200 GET /v1/users/wayfinder-probe-q1/feeds/<feed-channel>
+  82.7s  state          after M3: {"ids":["3MkLrpA2xCwnZUSNKIZBxlkoLfX","3MkLlwO1zsROZEA9oPU1ZBlsfoj","3MkLhwrx04k187nC8f8VqxXqbad"],"texts":["M3 visible after return","M2 while hidden","M1 visible"],"metadata":{"total_count":3,"__typename":"FeedMetadata","unread_count":3,"unseen_count":3},"networkStatus":"ready","hidden":false}
+  82.7s  summary        heartbeat frames suppressed: 4
+  82.7s  page log       [{"t":93,"event":"rendered"},{"t":577,"event":"feed:items.received","count":0},{"t":4149,"event":"feed:items.received","count":1},{"t":4504,"event":"visibilitychange","hidden":true},{"t":50285,"event":"visibilitychange","hidden":false},{"t":82526,"event":"feed:items.received","count":2}]

@@ -45,7 +45,10 @@ page.on("console", (m) => {
   if (/knock/i.test(text)) out("console", text.slice(0, 200));
 });
 page.on("request", (r) => {
-  if (r.url().includes("api.knock.app")) out("http →", `${r.method()} ${new URL(r.url()).pathname}`);
+  if (r.url().includes("api.knock.app")) {
+    const u = new URL(r.url());
+    out("http →", `${r.method()} ${u.pathname}${u.pathname.includes("/feeds/") ? u.search : ""}`);
+  }
 });
 page.on("response", (r) => {
   if (r.url().includes("api.knock.app")) out("http ←", `${r.status()} ${r.request().method()} ${new URL(r.url()).pathname}`);
